@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { useMediaQuery } from "@/lib/hooks";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { packages, type Pack } from "@/data/packages";
+import { packages, packagesIntro, type Pack } from "@/data/packages";
 import { slots, type MediaItem } from "@/data/media";
 import { Frame } from "@/components/video/Frame";
 import { Label } from "@/components/ui/Label";
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 /* real footage behind each package, revealed on hover */
 const packMedia: Record<Pack["id"], MediaItem> = {
   spotlight: slots.packageSpotlight,
-  momentum: slots.packageMomentum,
-  legacy: slots.packageLegacy,
+  headliner: slots.packageHeadliner,
+  "all-access": slots.packageAllAccess,
 };
 
 /* the deck starts stacked and fans out as it scrolls into place */
@@ -30,13 +30,11 @@ function Card({
   i,
   progress,
   fan,
-  detailed,
 }: {
   pack: Pack;
   i: number;
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   fan: boolean;
-  detailed?: boolean;
 }) {
   const d = DECK[i] ?? DECK[1];
   const x = useTransform(progress, [0, 1], [`${d.x}%`, "0%"]);
@@ -99,10 +97,6 @@ function Card({
             <span className="mono text-steel">{pack.currency}</span>
           </p>
 
-          {detailed && (
-            <p className="mt-5 leading-relaxed text-ivory/65">{pack.summary}</p>
-          )}
-
           <div className="rule-gold my-7 opacity-50" />
 
           <ul className="flex-1 space-y-3">
@@ -113,6 +107,13 @@ function Card({
               </li>
             ))}
           </ul>
+
+          {pack.note && (
+            <p className="mt-6 flex gap-3 text-[0.95rem] font-semibold leading-snug text-ivory">
+              <span aria-hidden className="text-gold">✓</span>
+              {pack.note}
+            </p>
+          )}
 
           <Link
             href="/work-with-rob#booking"
@@ -134,11 +135,9 @@ function Card({
 }
 
 export function Services({
-  detailed = false,
-  heading = ["BRING ROB", "TO YOUR EVENT."],
-  label = "SERVICES / PACKAGES",
+  heading = packagesIntro.heading,
+  label = packagesIntro.label,
 }: {
-  detailed?: boolean;
   heading?: string[];
   label?: string;
 }) {
@@ -163,6 +162,10 @@ export function Services({
       <div className="mx-auto max-w-[1800px] px-5 sm:px-8">
         <Label className="mb-8">{label}</Label>
         <LineReveal as="h2" id="services" lines={heading} className="display t-section" />
+        <div className="mt-8 max-w-2xl">
+          <p className="mono text-gold">{packagesIntro.kicker}</p>
+          <p className="mt-4 text-lg leading-relaxed text-ivory/70">{packagesIntro.body}</p>
+        </div>
 
         <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-3 lg:gap-5">
           {packages.map((p, i) => (
@@ -172,7 +175,6 @@ export function Services({
               i={i}
               progress={scrollYProgress}
               fan={fan}
-              detailed={detailed}
             />
           ))}
         </div>

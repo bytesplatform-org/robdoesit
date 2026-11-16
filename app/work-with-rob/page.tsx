@@ -13,7 +13,7 @@ import { Flash } from "@/components/ui/Flash";
 export const metadata: Metadata = {
   title: { absolute: "Work With Rob | Event Hosting & Media Coverage" },
   description:
-    "Hire Rob for hosting, interviews, crowd interaction and social-first event coverage in Los Angeles. Packages from $200, plus custom event media partnerships.",
+    "Hire Rob for hosting, interviews, crowd interaction and social-first event coverage in Los Angeles. Packages from $250, plus custom event media partnerships.",
   alternates: { canonical: "/work-with-rob" },
   openGraph: {
     title: "MAKE YOUR EVENT IMPOSSIBLE TO IGNORE — ROB DOES IT",
@@ -60,11 +60,7 @@ export default function WorkWithRobPage() {
       <Audiences />
       <HowItWorks />
       <Flash />
-      <Services
-        detailed
-        heading={["PICK YOUR", "LEVEL OF NOISE."]}
-        label="SERVICES / PACKAGES"
-      />
+      <Services />
       <CustomWork />
       <BookingSection />
 

@@ -81,7 +81,7 @@ that part of the site changes:
 | `pillarHost` / `pillarInterview` / `pillarCreate` | Home — HOST / INTERVIEW / CREATE |
 | `robEffect` | Home — THE ROB EFFECT |
 | `featuredEventWide` + `featuredEventFloats` | Home — ONE NIGHT (plate + 3 floating cuts) |
-| `packageSpotlight` / `packageMomentum` / `packageLegacy` | footage behind each pricing card on hover |
+| `packageSpotlight` / `packageHeadliner` / `packageAllAccess` | footage behind each pricing card on hover |
 | `podcastFeatured` + `podcastEpisodes` | Home — the podcast block |
 | `mosaic` | Home — the contact sheet (10 tiles) |
 | `homeFinalCta` / `watchFinalCta` / `workFinalCta` / `aboutFinalCta` | closing sections |
@@ -189,7 +189,8 @@ with no other change.
 
 ## 6. PACKAGES — `data/packages.ts`
 
-Prices, inclusions, CTA wording, the MOST POPULAR flag, the four
+The EVENT EXPERIENCES section header (`packagesIntro`), prices,
+inclusions, CTA wording, the MOST POPULAR flag, the four
 BOOK / SHOWTIME / CREATE / AMPLIFY steps and the WHO THIS IS FOR list.
 Used by both the home page and Work With Rob.
 

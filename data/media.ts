@@ -409,8 +409,8 @@ export const slots = {
 
   /* PACKAGES (home + work with rob) */
   packageSpotlight: byId("interview-clip"),
-  packageMomentum: byId("event-production-coverage"),
-  packageLegacy: byId("michael-sartain-podcast"),
+  packageHeadliner: byId("event-production-coverage"),
+  packageAllAccess: byId("rob-does-it-stage"),
 
   /* PODCAST */
   podcastFeatured: byId("michael-sartain-podcast"),

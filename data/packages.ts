@@ -5,76 +5,86 @@
    ============================================================ */
 
 export type Pack = {
-  id: "spotlight" | "momentum" | "legacy";
+  id: "spotlight" | "headliner" | "all-access";
   index: string;
   name: string;
   price: number;
   currency: string;
   tagline: string;
-  summary: string;
   includes: string[];
+  /* shown in bold under the inclusions */
+  note?: string;
   cta: string;
   popular?: boolean;
 };
+
+/* section header above the three cards */
+export const packagesIntro = {
+  label: "ROB DOES IT / EVENT EXPERIENCES",
+  kicker: "Your Event. Your Spotlight. Rob Does It.",
+  heading: ["FULL-SERVICE MEDIA.", "ZERO PRODUCTION HASSLE."],
+  body: "Rob Does It handles the shooting, interviewing, editing, and publishing—so you can focus on your event while we handle the content.",
+};
+
+const NO_ASSIST = "No client production assistance required";
 
 export const packages: Pack[] = [
   {
     id: "spotlight",
     index: "01",
     name: "SPOTLIGHT",
-    price: 200,
+    price: 250,
     currency: "USD",
-    tagline: "Generate the buzz.",
-    summary:
-      "Rob shows up, works the room and leaves you with a week of content the algorithm actually likes.",
+    tagline: "Capture the moment.",
     includes: [
-      "On-site interviews",
-      "Up to 15 professionally edited vertical videos",
-      "One week of social-ready content",
-      "Instagram Reels optimization",
-      "TikTok optimization",
-      "YouTube Shorts optimization",
+      "1 hour on-site",
+      "5 VIP interviews",
+      "Full-Service shooting, editing & uploading",
+      "All interviews published on Instagram, YouTube, TikTok & Facebook",
+      "Crowd engagement",
     ],
+    note: NO_ASSIST,
     cta: "BOOK SPOTLIGHT",
   },
   {
-    id: "momentum",
+    id: "headliner",
     index: "02",
-    name: "MOMENTUM",
-    price: 300,
+    name: "HEADLINER",
+    price: 400,
     currency: "USD",
-    tagline: "Keep the room moving.",
-    summary:
-      "Everything in Spotlight, plus a cinematic highlight film and full coverage of the venue, the atmosphere and the people in it.",
+    tagline: "Build the buzz.",
     includes: [
-      "Everything in Spotlight",
-      "Up to 30 edited interview clips",
-      "Cinematic event highlight video",
-      "Venue coverage",
-      "Atmosphere and attendees",
-      "Key moments of the night",
+      "2 hours on-site",
+      "10 VIP & crowd interviews",
+      "Full-Service shooting, editing & uploading",
+      "All interviews published on Instagram, YouTube, TikTok & Facebook",
+      "Crowd engagement",
+      "1 pre-event promotional reel",
+      "2 Instagram Stories during the event",
     ],
-    cta: "BUILD MOMENTUM",
+    note: NO_ASSIST,
+    cta: "BOOK HEADLINER",
     popular: true,
   },
   {
-    id: "legacy",
+    id: "all-access",
     index: "03",
-    name: "LEGACY",
+    name: "ALL ACCESS",
     price: 500,
     currency: "USD",
-    tagline: "Full media partnership.",
-    summary:
-      "Rob becomes your media partner — the event, the podcast conversation and long-term exposure across the ROB DOES IT platforms.",
+    tagline: "The complete event experience.",
     includes: [
-      "Complete event media coverage",
-      "Featured podcast conversation",
-      "Organizer, keynote or brand guest feature",
-      "ROB DOES IT YouTube publishing",
-      "Spotify publishing",
-      "Long-term story and brand exposure",
+      "4 hours on-site",
+      "15 VIP & crowd interviews",
+      "Full-Service shooting, editing & uploading",
+      "All interviews published on Instagram, YouTube, TikTok & Facebook",
+      "Crowd engagement",
+      "1 pre-event promotional reel",
+      "3 Instagram Stories during the event",
+      "Professional MC & event hosting",
     ],
-    cta: "CREATE A LEGACY",
+    note: NO_ASSIST,
+    cta: "BOOK ALL ACCESS",
   },
 ];
 
