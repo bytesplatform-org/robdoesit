@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { slots } from "@/data/media";
-import { Frame } from "@/components/video/Frame";
 import { MediaTile } from "@/components/video/MediaTile";
 import { Label } from "@/components/ui/Label";
 import { LineReveal, Rise, MediaReveal } from "@/components/ui/Reveal";
@@ -51,16 +50,21 @@ export function FeaturedEvent() {
       {/* cinematic plate with floating vertical cuts */}
       <div className="relative mt-16 sm:mt-20">
         <MediaReveal className="mx-auto max-w-[1800px] px-5 sm:px-8">
-          <div className="relative">
-            <Frame
-              item={slots.featuredEventWide}
-              ratio="16:9"
-              fit="letterbox"
-              sizes="100vw"
-              className="min-h-[46svh]"
-            />
+          <MediaTile
+            item={slots.featuredEventWide}
+            playlist={playlist}
+            index={0}
+            ratio="16:9"
+            fit="letterbox"
+            sizes="100vw"
+            /* w-full pins the width: without it the min-height is
+               transferred through the 16:9 ratio on narrow screens, the
+               plate grows wider than the viewport and the cut sits
+               off-centre */
+            frameClassName="w-full min-h-[46svh]"
+          >
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/20" />
-          </div>
+          </MediaTile>
         </MediaReveal>
 
         {/* overlapping reels — desktop */}
